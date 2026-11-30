@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qrmenu/features/menu/domin/food_item_model.dart';
@@ -41,7 +39,7 @@ class _MenuBody extends StatelessWidget {
       length: sorted.length,
       child: Column(
         children: [
-          TabBar(tabs: sorted.map((e) => Tab(text: e.name)).toList()),
+          TabBar(isScrollable: true, tabs: sorted.map((e) => Tab(text: e.name)).toList()),
           Expanded(
             child: TabBarView(
               children: sorted.map((e) {
