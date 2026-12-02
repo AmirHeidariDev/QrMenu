@@ -28,7 +28,7 @@ class MenuRepository {
       description: 'دو سیخ کوبیده با برنج ایرانی و گوجه',
       price: 520000,
       categoryId: 'c1',
-      tages: ["پرفروش"],
+      tags: ["پرفروش"],
     ),
     FoodItemModel(
       id: 'i2',
@@ -36,7 +36,7 @@ class MenuRepository {
       description: 'پنیر  موزارلا پپرونی و سس ',
       price: 740000,
       categoryId: 'c2',
-      tages: ["تند"],
+      tags: ["تند"],
     ),
     FoodItemModel(
       id: 'i3',
@@ -44,7 +44,7 @@ class MenuRepository {
       description: 'اسپرسو با شیر بخارداده',
       price: 150000,
       categoryId: 'c3',
-      tages: [],
+      tags: [],
     ),
     FoodItemModel(
       id: 'i4',
@@ -52,7 +52,7 @@ class MenuRepository {
       description: 'لیموناد تازه با  نعناع و یخ',
       price: 98000,
       categoryId: 'c4',
-      tages: ['تازه'],
+      tags: ['تازه'],
     ),
     FoodItemModel(
       id: 'i5',

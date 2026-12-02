@@ -3,7 +3,7 @@ class FoodItemModel {
   final int price;
   final String? imageUrl;
   final bool isAvailable;
-  final List<String?>? tages;
+  final List<String?>? tags;
 
   const FoodItemModel({
     required this.id,
@@ -13,6 +13,6 @@ class FoodItemModel {
     required this.price,
     this.imageUrl,
     this.isAvailable = true,
-    this.tages = const [],
+    this.tags = const [],
   });
 }

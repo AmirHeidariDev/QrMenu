@@ -14,14 +14,31 @@ class MenuPage extends ConsumerWidget {
     final categories = ref.watch(categorisProvider);
     final foodItem = ref.watch(foodItemsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(table == null ? "منوی رستوران - میز" : "منوی رستوران $table")),
-      body: categories.when(
-        error: (error, stackTrace) => Center(child: Text("خطا در بارگذاری منو")),
-        loading: () => Center(child: CircularProgressIndicator()),
-        data: (cat) => foodItem.when(
-          error: (error, stackTrace) => Center(child: Text("خطا در بارگذاری منو")),
+      body: SafeArea(
+        child: categories.when(
+          error: (error, stackTrace) => _ErrorView(
+            onRetry: () {
+              ref.invalidate(categorisProvider);
+              ref.invalidate(foodItemsProvider);
+            },
+          ),
           loading: () => Center(child: CircularProgressIndicator()),
-          data: (food) => _MenuBody(catecories: cat, foodItem: food),
+          data: (categoryList) {
+            if (categoryList.isEmpty) {
+              return Center(child: Text('هنوز دسته بندی ثبت نشده است'));
+            }
+            return foodItem.when(
+              error: (error, stackTrace) => _ErrorView(
+                onRetry: () {
+                  ref.invalidate(foodItemsProvider);
+                },
+              ),
+              loading: () => Center(child: CircularProgressIndicator()),
+              data: (foodItemList) {
+                return _MenuBody(category: categoryList, food: foodItemList);
+              },
+            );
+          },
         ),
       ),
     );
@@ -29,23 +46,27 @@ class MenuPage extends ConsumerWidget {
 }
 
 class _MenuBody extends StatelessWidget {
-  final List<MenuCategoryModel> catecories;
-  final List<FoodItemModel> foodItem;
-  _MenuBody({required this.catecories, required this.foodItem});
+  final String? table;
+  final List<MenuCategoryModel> category;
+  final List<FoodItemModel> food;
+  const new({super.key, required this.category, required this.food}) : table = null;
+
   @override
   Widget build(BuildContext context) {
-    final sorted = [...catecories]..sort((a, b) => a.order.compareTo(b.order));
+    final sortedCategory = [...category]..sort((a, b) => a.order.compareTo(b.order));
     return DefaultTabController(
-      length: sorted.length,
+      length: sortedCategory.length,
       child: Column(
         children: [
-          TabBar(isScrollable: true, tabs: sorted.map((e) => Tab(text: e.name)).toList()),
+          Padding(
+            padding: EdgeInsets.only(top: 16, bottom: 8),
+            child: TabBar(tabs: sortedCategory.map((category) => Tab(child: Text(category.name))).toList()),
+          ),
           Expanded(
             child: TabBarView(
-              children: sorted.map((e) {
-                final list = foodItem.where((element) => element.categoryId == e.id).toList();
-                print(list);
-                return _CategoryList(foodItem: list);
+              children: sortedCategory.map((category) {
+                final categoryFood = food.where((food) => food.categoryId == category.id).toList();
+                return _CategoryList(foods: categoryFood);
               }).toList(),
             ),
           ),
@@ -56,17 +77,37 @@ class _MenuBody extends StatelessWidget {
 }
 
 class _CategoryList extends StatelessWidget {
-  final List<FoodItemModel> foodItem;
-  _CategoryList({required this.foodItem});
+  final List<FoodItemModel> foods;
+  const new({super.key, required this.foods});
+
   @override
   Widget build(BuildContext context) {
-    if (foodItem.isEmpty) {
-      return Center(child: Text('هنوز غذایی در این دسته نیست'));
+    if (foods.isEmpty) {
+      return Text("هنوز غذایی در این دسته ثبت نشده است");
     }
     return ListView.builder(
-      padding: EdgeInsets.symmetric(vertical: 8),
-      itemCount: foodItem.length,
-      itemBuilder: (context, index) => FoodCart(itemModel: foodItem[index]),
+      itemCount: foods.length,
+      itemBuilder: (context, index) => FoodCart(itemModel: foods[index]),
+    );
+  }
+}
+
+class _ErrorView extends StatelessWidget {
+  final VoidCallback onRetry;
+  const new({required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        children: [
+          Icon(Icons.error_outline, size: 45),
+          SizedBox(height: 12),
+          Text('دریافت اطلاعات منو با خطا مواجه شد'),
+          SizedBox(height: 12),
+          FilledButton(onPressed: onRetry, child: Text('تلاش مجدد')),
+        ],
+      ),
     );
   }
 }
