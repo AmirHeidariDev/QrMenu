@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qrmenu/features/menu/data/menu_repository.dart';
-import 'package:qrmenu/features/menu/domin/food_item_model.dart';
-import 'package:qrmenu/features/menu/domin/menu_category_model.dart';
+import 'package:qrmenu/features/menu/domain/food_item_model.dart';
+import 'package:qrmenu/features/menu/domain/menu_category_model.dart';
 
 final menuRepositoryProvider = Provider((ref) => MenuRepository());
 

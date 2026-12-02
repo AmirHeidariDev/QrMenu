@@ -1,5 +1,5 @@
-import 'package:qrmenu/features/menu/domin/food_item_model.dart';
-import 'package:qrmenu/features/menu/domin/menu_category_model.dart';
+import 'package:qrmenu/features/menu/domain/food_item_model.dart';
+import 'package:qrmenu/features/menu/domain/menu_category_model.dart';
 
 class MenuRepository {
   Future<List<MenuCategoryModel>> getCategoris() async {

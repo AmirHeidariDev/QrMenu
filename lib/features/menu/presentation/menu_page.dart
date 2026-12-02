@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:qrmenu/features/menu/domin/food_item_model.dart';
-import 'package:qrmenu/features/menu/domin/menu_category_model.dart';
+import 'package:qrmenu/features/menu/domain/food_item_model.dart';
+import 'package:qrmenu/features/menu/domain/menu_category_model.dart';
 import 'package:qrmenu/features/menu/presentation/menu_providers.dart';
 import 'package:qrmenu/features/menu/presentation/widgets/food_cart.dart';
 
