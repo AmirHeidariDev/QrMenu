@@ -49,7 +49,7 @@ class _MenuBody extends StatelessWidget {
   final String? table;
   final List<MenuCategoryModel> category;
   final List<FoodItemModel> food;
-  const new({super.key, required this.category, required this.food}) : table = null;
+  const new({required this.category, required this.food}) : table = null;
 
   @override
   Widget build(BuildContext context) {
