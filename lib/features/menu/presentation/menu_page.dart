@@ -78,7 +78,7 @@ class _MenuBody extends StatelessWidget {
 
 class _CategoryList extends StatelessWidget {
   final List<FoodItemModel> foods;
-  const new({super.key, required this.foods});
+  const new({required this.foods});
 
   @override
   Widget build(BuildContext context) {
